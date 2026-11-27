@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Dhammuu Times</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=UnifrakturMaguntia&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, cheeky roast between best friends, ending soft
+   IDEA: a tabloid newspaper special edition about one birthday boy
+   PICTURE: the front-page photo, big, with a tabloid caption, under a scrolling breaking-news ticker
+   COLOUR and TYPE: newsprint paper, black ink, tabloid red, highlighter yellow; blackletter masthead, Anton headlines, Work Sans text
+   LAYOUT: gate card, masthead, ticker, front page, then stories as bands: then vs now, photoshoot strip, videos, awards, wanted poster, editor's note */
+:root{color-scheme:light;--paper:#fbf6ea;--ink:#151311;--red:#d7141a;--yel:#ffd60a;--mute:#5b544a;--rule:#151311}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,64px) 0;border-top:4px double var(--rule)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.2px}
+h2{font-size:clamp(32px,5vw,52px);margin-bottom:6px}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;margin-bottom:12px}
+.dek{color:var(--mute);margin:0 0 24px;max-width:62ch}
+mark{background:var(--yel);color:var(--ink);padding:0 4px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{min-height:50px;padding:12px 26px;border:3px solid var(--ink);background:var(--yel);color:var(--ink);font-weight:700;font-size:18px;box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.4}
+figcaption b{color:var(--ink)}
+
+/* Gate */
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--red);padding:20px;transition:opacity .6s,transform .6s}
+#gate.gone{opacity:0;transform:scale(1.08);pointer-events:none}
+.gcard{background:var(--paper);border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);max-width:460px;padding:clamp(22px,5vw,36px);text-align:center;transform:rotate(-1.5deg)}
+.gcard .flash{font:400 clamp(44px,12vw,72px)/1 Anton,sans-serif;color:var(--red)}
+.gcard p{margin:10px 0 0}
+.gcard .warn{font-size:14px;color:var(--mute);margin:14px 0 22px}
+
+/* Masthead */
+.mast{text-align:center;padding-block:22px 10px}
+.mast .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.mast h1{font:400 clamp(46px,11vw,110px)/1 UnifrakturMaguntia,serif;margin:12px 0 6px}
+.mast .ed{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;border-block:3px solid var(--rule);padding:8px 0;font-weight:700;font-size:14px}
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;font-weight:700;margin-top:10px;display:flex}
+.ticker .lab{flex:none;background:var(--red);padding:10px 14px;z-index:1}
+.ticker .run{display:inline-block;padding:10px 0 10px 100%;animation:tick 38s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* Front page */
+.front{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);padding-block:28px 48px;align-items:start}
+.front h2{font-size:clamp(38px,6.2vw,72px);margin-bottom:14px}
+.front .photo{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red)}
+.front .photo img{width:100%;aspect-ratio:1;object-fit:cover}
+.story p{margin:0 0 14px}
+.story>p:first-of-type::first-letter{font:400 64px/0.85 Anton,sans-serif;float:left;margin:6px 8px 0 0;color:var(--red)}
+.wish{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px;padding:16px;border:2px dashed var(--ink)}
+.wish output{font-weight:700}
+#reply{flex-basis:100%;margin:0;min-height:26px;color:var(--red);font-weight:700}
+
+/* Then vs now */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,3vw,30px);align-items:center}
+.vs img{width:100%;aspect-ratio:4/5;object-fit:cover;border:3px solid var(--ink)}
+.vs .x{font:400 clamp(36px,7vw,64px)/1 Anton,sans-serif;color:var(--red)}
+.vs .yr{font:400 26px Anton,sans-serif;margin-top:8px}
+
+/* Photoshoot strip */
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.strip figure{flex:0 0 min(250px,70vw);scroll-snap-align:start;background:#fff;border:3px solid var(--ink);padding:10px}
+.strip img{width:100%;aspect-ratio:3/5;object-fit:cover}
+.strip .lk{font:400 22px Anton,sans-serif;margin-top:8px}
+.navs{display:flex;gap:10px}
+.navs button{width:48px;height:48px;border:3px solid var(--ink);background:var(--paper);font-size:22px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+
+/* Videos */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vids .wide{grid-column:1/-1}
+.vids video{width:100%;background:#000;border:3px solid var(--ink)}
+.vids .wide video{aspect-ratio:16/9}
+.vids .tall video{aspect-ratio:9/16;object-fit:cover}
+.vids figcaption{font-size:15px}
+
+/* Awards */
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:20px}
+.aw{background:#fff;border:3px solid var(--ink);position:relative}
+.aw img{width:100%;aspect-ratio:4/5;object-fit:cover;border-bottom:3px solid var(--ink)}
+.aw .medal{position:absolute;top:10px;left:10px;background:var(--yel);border:2px solid var(--ink);font-weight:700;font-size:13px;padding:3px 8px}
+.aw h3{font-size:24px;padding:12px 14px 4px}
+.aw p{margin:0;padding:0 14px 14px;font-size:15px;color:var(--mute)}
+
+/* Wanted */
+.wanted{max-width:520px;margin:0 auto;background:#f1dfb2;border:3px solid #5a3b14;box-shadow:10px 10px 0 var(--ink);padding:clamp(20px,4vw,32px);text-align:center;color:#3b2408;transform:rotate(1deg)}
+.wanted .w{font:400 clamp(60px,15vw,100px)/.9 Anton,sans-serif;letter-spacing:4px}
+.wanted img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center;border:3px solid #5a3b14;filter:sepia(.55) contrast(1.05);margin:14px 0}
+.wanted .nm{font:400 34px Anton,sans-serif}
+.wanted ul{list-style:none;padding:0;margin:10px 0;font-weight:500}
+.wanted .rw{font:400 28px Anton,sans-serif;color:var(--red)}
+
+/* Editor's note */
+.note{background:var(--ink);color:var(--paper);border-top:0}
+.note .wrap{max-width:760px}
+.note h2{color:var(--yel)}
+.note p{font-size:19px;margin:0 0 16px}
+.note .sig{font:400 40px UnifrakturMaguntia,serif;color:var(--yel);margin-top:20px}
+footer{background:var(--ink);color:#bdb5a6;text-align:center;font-size:14px;padding:0 16px 40px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+@media(max-width:760px){.front{grid-template-columns:1fr}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.vids .tall:last-child{grid-column:1/-1;max-width:60%;justify-self:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ticker .run{padding-left:14px;white-space:normal}}
+</style>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-label="Breaking news">
+  <div class="gcard">
+    <div class="flash">BREAKING</div>
+    <p><b>Aaje ek legend no birthday che.</b></p>
+    <p class="warn">Warning: aa page ma highly dangerous photos che. Hasvu aavse. Viewer discretion advised.</p>
+    <button class="btn" id="enter">Read the paper</button>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+
+<header class="wrap mast">
+  <div class="top"><span>Vol. 72 · No. 1</span><span>Surat edition</span><span>Price: 1 party</span></div>
+  <h1>The Dhammuu Times</h1>
+  <div class="ed"><span>Special Birthday Edition</span><span>Saturday, 28 November 2026</span><span>@Dhammuu72</span></div>
+</header>
+<div class="ticker" aria-label="Breaking news ticker"><span class="lab">LIVE</span><span class="run">Dhammuu turns one year older, maturity level unchanged &nbsp;•&nbsp; Local boy appears shirtless on every video call, family concerned &nbsp;•&nbsp; Scientists confirm he can sleep 14 hours without a break &nbsp;•&nbsp; "5 minute ma aavu chu" found to mean 1 hour, again &nbsp;•&nbsp; Party kyare? Sources say "kale" &nbsp;•&nbsp; Mirror files complaint for overtime &nbsp;•&nbsp;</span></div>
+
+<main>
+<section class="wrap front" id="top">
+  <figure class="photo"><img src="m/p14.jpg" alt="Dhammuu as a kid with a guitar, posing on a car"></figure>
+  <div class="story">
+    <span class="kicker">FRONT PAGE</span>
+    <h2>Local legend turns a year older, still thinks he is a rockstar</h2>
+    <p>Surat woke up today to shocking news: Dhammuu, the man known for posing on cars with a guitar he cannot play, has officially completed one more year on earth.</p>
+    <p>Friends say he has "grown a lot" this year, mostly in confidence. His shirts, meanwhile, have gone missing. Police are not investigating.</p>
+    <p>Our reporters asked him for a comment. He replied "Bhai, party pachhi aapis" and went back to sleep.</p>
+    <p style="font-size:14px;color:var(--mute)"><b>File photo:</b> Dhammuu performing his greatest hit. He knows zero chords.</p>
+    <div class="wish">
+      <button class="btn" id="wishBtn">Send birthday wish</button>
+      <output id="count" aria-live="polite">0 wishes sent</output>
+      <p id="reply" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <span class="kicker">INVESTIGATION</span>
+  <h2>Then vs now: what went wrong?</h2>
+  <p class="dek">Experts studied both photos for 3 hours. They still cannot explain the transformation.</p>
+  <div class="vs">
+    <figure><img src="m/p7.jpg" alt="Childhood passport photo"><div class="yr">Then</div><figcaption>Innocent, sanskari, combed hair. Mummy no favourite.</figcaption></figure>
+    <div class="x" aria-hidden="true">VS</div>
+    <figure><img src="m/p10.jpg" alt="Big grin with glasses"><div class="yr">Now</div><figcaption>This is the face when someone says "party tari taraf thi".</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="row">
+    <div><span class="kicker">EXCLUSIVE</span><h2>Leaked: the secret photoshoot</h2><p class="dek" style="margin:0">Milan Fashion Week rejected him, so he did it on video call instead.</p></div>
+    <div class="navs"><button id="prev" aria-label="Previous look">‹</button><button id="next" aria-label="Next look">›</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photoshoot looks"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="kicker">VIRAL VIDEOS</span>
+  <h2>Caught on camera</h2>
+  <p class="dek">Tap to play. Sound on recommended, neighbours warned.</p>
+  <div class="vids">
+    <figure class="wide"><video src="m/v1.mp4" poster="m/v1p.jpg" controls playsinline preload="metadata"></video><figcaption><b>CCTV footage:</b> The famous terrace towel dance. Bollywood has not called back yet.</figcaption></figure>
+    <figure class="tall"><video src="m/v3.mp4" poster="m/v3p.jpg" controls playsinline preload="metadata"></video><figcaption><b>Shampoo ad audition.</b> Result: rejected. Hair: still confused.</figcaption></figure>
+    <figure class="tall"><video src="m/v2.mp4" poster="m/v2p.jpg" autoplay muted loop playsinline></video><figcaption><b>Pout practice,</b> 24x7, even in the car.</figcaption></figure>
+    <figure class="tall"><video src="m/v4.mp4" poster="m/v4p.jpg" autoplay muted loop playsinline></video><figcaption><b>Heart filter</b> vagar ek pan selfie nathi leto.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="kicker">AWARDS NIGHT</span>
+  <h2>The Dhammuu Awards 2026</h2>
+  <p class="dek">One nominee per category. He won every single one.</p>
+  <div class="awards" id="awards"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="wanted">
+    <div class="w">WANTED</div>
+    <div>dead or asleep</div>
+    <img src="m/p11.jpg" alt="Dhammuu on a video call">
+    <div class="nm">DHAMMUU72</div>
+    <ul>
+      <li>For never wearing a shirt on video calls</li>
+      <li>For saying "5 minute" and coming after 1 hour</li>
+      <li>For eating the last piece, every time</li>
+      <li>For ignoring texts but watching every story</li>
+    </ul>
+    <div class="rw">Reward: 1 vada pav</div>
+  </div>
+</div></section>
+
+<section class="band note" id="note"><div class="wrap">
+  <span class="kicker">EDITOR'S NOTE</span>
+  <h2>Okay, majak bajue…</h2>
+  <p>Aa aakhu paper roast hatu, pan ek vaat serious che. You're the guy who makes every boring day funny, every plan better and every late night worth it.</p>
+  <p>Thank you for all the stupid video calls, the endless laughing and for always being there, even when you're 1 hour late.</p>
+  <p>Happy birthday, Dhammuu. Stay exactly this crazy. Love you, bhai.</p>
+  <div class="sig">— Pankil</div>
+</div></section>
+</main>
+<footer>The Dhammuu Times · All jokes made with love · No bhai was harmed while making this paper · <a href="#top" style="color:var(--yel)">Back to front page</a></footer>
+
+<script>
+{
+const looks=[
+  ["p2.jpg","Look 1: The Salman","Mirror ma joine roj practice kare che."],
+  ["p4.jpg","Look 2: The shy hero","Smile says sharmaay che. Pose says nahi."],
+  ["p5.jpg","Look 3: Back is the new front","Front side was not ready for the camera."],
+  ["p6.jpg","Look 4: Biceps loading…","2% complete. Please wait."]
+];
+const strip=document.getElementById('strip');
+strip.innerHTML=looks.map(l=>`<figure><img src="m/${l[0]}" alt="${l[1]}"><div class="lk">${l[1]}</div><figcaption>${l[2]}</figcaption></figure>`).join('');
+const step=d=>{const f=strip.firstElementChild;strip.scrollBy({left:d*(f.offsetWidth+18),behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+strip.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});
+
+const awards=[
+  ["p1.jpg","Since birth","Attitude Award","Sunglasses on, smile off. He was a hero before he could spell it."],
+  ["p8.jpg","Fashion","Showroom Model of the Year","Stood in a clothes shop long enough that customers asked him for prices."],
+  ["p9.jpg","Engineering","Bike Mechanic (Unqualified)","Has looked at this bike for 2 hours. Has fixed nothing."],
+  ["p13.jpg","Photography","Selfie Specialist","Front camera user since day one. Back camera still in original condition."],
+  ["p12.jpg","Food","Video Call Foodie","Will pick up your call with a full mouth. Will not share."],
+  ["p3.jpg","Lifetime achievement","Kumbhkaran Award","Can sleep anywhere, anytime, through any alarm."]
+];
+document.getElementById('awards').innerHTML=awards.map(a=>`<article class="aw"><span class="medal">Winner · ${a[1]}</span><img src="m/${a[0]}" alt="${a[2]}"><h3>${a[2]}</h3><p>${a[3]}</p></article>`).join('');
+
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');let parts=[],running=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};
+size();addEventListener('resize',size);
+const cols=['#d7141a','#ffd60a','#151311','#2f6fdf','#ffffff'];
+function burst(n){if(reduce)return;for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.4,vx:(Math.random()-.5)*15,vy:Math.random()*-14-4,s:Math.random()*8+5,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,l:0});if(!running){running=true;requestAnimationFrame(tick)}}
+function tick(){ctx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l<220&&p.y<innerHeight+30);
+  for(const p of parts){p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.strokeStyle='#151311';ctx.lineWidth=1;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.strokeRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}
+  if(parts.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,innerWidth,innerHeight)}}
+
+const gate=document.getElementById('gate');
+document.getElementById('enter').onclick=()=>{gate.classList.add('gone');burst(240)};
+
+const replies=["Dhammuu says: thank you, have a nice day.","Wish received. Party? Kale.","Dhammuu is sleeping. Wish saved for later.","Wish delivered with 1 hour delay, as usual.","Thank you! Gift kya che?","Dhammuu blushed. Shirt still missing.","Too many wishes. Ego level: critical."];
+let n=0;const out=document.getElementById('count'),rep=document.getElementById('reply');
+document.getElementById('wishBtn').onclick=()=>{n++;out.textContent=n+(n==1?' wish sent':' wishes sent');rep.textContent=replies[(n-1)%replies.length];burst(90)};
+}
+</script>
+</body>
+</html>
